@@ -14,3 +14,9 @@ jobs:
         with:
           username: ${{ vars.Dockerhub_username }}
           password: ${{ secrets.Dockerhub_token }}
+      - name: build-and-push
+        uses: docker/build-push-action@v7
+        with:
+          push: tru
+          tags: ${{ vars.Dockerhub_username }}/devboard-frontend-master:latest
+
