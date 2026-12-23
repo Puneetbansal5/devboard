@@ -17,6 +17,6 @@ jobs:
       - name: build-and-push
         uses: docker/build-push-action@v7
         with:
-          push: tru
+          push: true
           tags: ${{ vars.Dockerhub_username }}/devboard-frontend-master:latest
 
