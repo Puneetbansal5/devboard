@@ -1,0 +1,16 @@
+name: CI
+on:
+  push:
+    branches: [ master ]
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check out the code
+        uses: actions/checkout@v7
+
+      - name: set up docker [login]
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.Dockerhub_username }}
+          password: ${{ secrets.Dockerhub_token }}
